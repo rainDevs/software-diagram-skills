@@ -1,0 +1,26 @@
+services:
+  app:
+    build: .
+    ports:
+      - "443:443"
+    environment:
+      DB_HOST: db
+      DB_PORT: 3306
+      DB_NAME: shop
+      TLS_CERT: /certs/shop.crt
+      TLS_KEY: /certs/shop.key
+    volumes:
+      - ./certs:/certs:ro
+    depends_on:
+      - db
+  db:
+    image: mysql:8
+    environment:
+      MYSQL_DATABASE: shop
+    expose:
+      - "3306"
+    volumes:
+      - dbdata:/var/lib/mysql
+      - ./db/migrations:/docker-entrypoint-initdb.d:ro
+volumes:
+  dbdata:

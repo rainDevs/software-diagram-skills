@@ -5,6 +5,7 @@ import { readFileSync } from 'node:fs';
 const CASES = [
   { skill: 'flowchart-drawio', prompt: 'prompts/FLOWCHART_PROMPT.md' },
   { skill: 'data-flow-diagram-drawio', prompt: 'prompts/DATA_FLOW_DIAGRAM_PROMPT.md' },
+  { skill: 'deployment-diagram-drawio', prompt: 'prompts/DEPLOYMENT_DIAGRAM_PROMPT.md' },
 ];
 
 const norm = (s) => s.replace(/\r\n/g, '\n').replace(/this prompt/g, 'these rules');

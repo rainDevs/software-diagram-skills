@@ -37,3 +37,5 @@ Products sheets are left out, so the OR and PR connectors on sheet 1 lead nowher
 
 `docs/diagrams/data-flow-diagram.drawio` is what `data-flow-diagram-drawio` draws for it: Level 0,
 Level 1 for Admin (two pages) and Level 1 for Staff.
+
+`docs/diagrams/deployment-diagram.drawio` is what `deployment-diagram-drawio` draws for it.

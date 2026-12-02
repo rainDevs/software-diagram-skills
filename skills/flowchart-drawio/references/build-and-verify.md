@@ -26,6 +26,14 @@ Write the whole file as uncompressed XML:
 `<mxfile><diagram name="..."><mxGraphModel ...><root><mxCell id="0"/><mxCell id="1" parent="0"/>
 ... </root></mxGraphModel></diagram> ... </mxfile>`, with the same pages and content.
 
+## Labels are HTML
+
+Labels use `html=1`, so a literal `<` or `>` in a label (for example a placeholder such as
+`<input>.csv`) is read as an HTML tag and draw.io draws a form control or hides the text. Avoid
+angle brackets in label text; if one is unavoidable, write it as `&lt;` and `&gt;` inside the HTML
+label (which is `&amp;lt;` and `&amp;gt;` inside the XML attribute). The checker cannot see this:
+only the rendered page shows it.
+
 ## Check the numbers
 
 Run `node scripts/check-drawio.mjs <file.drawio> <type>` where `<type>` is the diagram type named

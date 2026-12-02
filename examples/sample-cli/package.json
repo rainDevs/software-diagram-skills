@@ -1,0 +1,7 @@
+{
+  "name": "csv-tidy",
+  "version": "1.0.0",
+  "private": true,
+  "bin": { "csv-tidy": "src/cli.js" },
+  "engines": { "node": ">=18" }
+}

@@ -34,3 +34,6 @@ for the diagram skills; it is not meant to be run.
 `docs/diagrams/flowchart-excerpt.drawio` is an excerpt of what `flowchart-drawio` draws for it:
 sheet 1 (System Flow) and the complete Users module (sheets 4, 4.1 and 4.2). The Orders and
 Products sheets are left out, so the OR and PR connectors on sheet 1 lead nowhere in this excerpt.
+
+`docs/diagrams/data-flow-diagram.drawio` is what `data-flow-diagram-drawio` draws for it: Level 0,
+Level 1 for Admin (two pages) and Level 1 for Staff.

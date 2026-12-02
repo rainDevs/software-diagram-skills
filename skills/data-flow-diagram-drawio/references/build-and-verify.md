@@ -6,7 +6,9 @@ this skill from.
 ## Before writing
 
 If the output file already exists, tell the user and ask before replacing it (it may hold hand
-edits). Offer a new name (for example `flowchart-2.drawio`) as the alternative. Create the
+edits). Offer a new name (for example `flowchart-2.drawio`) as the alternative. If you cannot ask (a
+non-interactive run), never replace the existing file: write to the new name and say so in your
+report. Create the
 `docs/diagrams/` folder if it is missing.
 
 ## With the draw.io MCP
@@ -36,7 +38,7 @@ only the rendered page shows it.
 
 ## Check the numbers
 
-Run `node scripts/check-drawio.mjs <file.drawio> <type>` where `<type>` is the diagram type named
+Run `node <this skill's folder>/scripts/check-drawio.mjs <file.drawio> <type>` where `<type>` is the diagram type named
 in this skill's `SKILL.md`. It checks page size, the drawing area, the page header, the grid,
 unique ids, edge sources and targets, and font sizes. Fix every line it prints, then run it again
 until it prints `OK`. If `node` is not available, say the check was skipped.
@@ -46,7 +48,7 @@ eye in the next step.
 
 ## Look at it
 
-Run `node scripts/viewer-url.mjs <file.drawio>`. It prints one viewer link per page.
+Run `node <this skill's folder>/scripts/viewer-url.mjs <file.drawio>`. It prints one viewer link per page.
 
 - With a browser tool: open each link and look at every page for labels covering lines or shapes,
   text overflowing its shape, crossing lines and lines through shapes. Fix them in the file and

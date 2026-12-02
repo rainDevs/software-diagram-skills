@@ -60,3 +60,9 @@ test('no personal data in the repo', () => {
     assert.ok(!email.test(text), `${f}: contains an email address`);
   }
 });
+
+test('build-and-verify gives runnable script commands and a rule for when nobody can be asked', () => {
+  const text = readFileSync('shared/references/build-and-verify.md', 'utf8');
+  assert.ok(!/node scripts\//.test(text), "scripts must be run as node <this skill's folder>/scripts/..., not from the working directory");
+  assert.ok(text.includes('If you cannot ask'), 'missing the rule for runs where nobody can be asked before overwriting');
+});

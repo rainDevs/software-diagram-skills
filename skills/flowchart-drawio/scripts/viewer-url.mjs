@@ -12,7 +12,9 @@ export function viewerUrl(pageXml) {
 
 export function splitPages(fileXml) {
   const unescape = (s) => s.replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
-  return [...fileXml.matchAll(/<diagram\b([^>]*)>[\s\S]*?<\/diagram>/g)].map((m, i) => {
+  // the attribute text skips any > inside a quoted value (a page name may contain one)
+  const diagram = /<diagram\b((?:"[^"]*"|'[^']*'|[^'">])*?)>[\s\S]*?<\/diagram>/g;
+  return [...fileXml.matchAll(diagram)].map((m, i) => {
     const name = m[1].match(/\bname="([^"]*)"/);
     return { name: name ? unescape(name[1]) : `page ${i + 1}`, xml: `<mxfile>${m[0]}</mxfile>` };
   });

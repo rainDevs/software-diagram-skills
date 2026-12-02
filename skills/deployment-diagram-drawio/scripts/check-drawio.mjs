@@ -14,9 +14,13 @@ const unescapeXml = (s) =>
 
 function attrs(tag) {
   const out = {};
-  for (const m of tag.matchAll(/([\w:-]+)="([^"]*)"/g)) out[m[1]] = unescapeXml(m[2]);
+  for (const m of tag.matchAll(/([\w:-]+)=(?:"([^"]*)"|'([^']*)')/g)) out[m[1]] = unescapeXml(m[2] ?? m[3]);
   return out;
 }
+
+// A tag's attribute text up to its closing >, skipping any > inside a quoted value.
+const ATTRS = `((?:"[^"]*"|'[^']*'|[^'">])*?)`;
+const tagRe = (name, tail, flags = '') => new RegExp(`<${name}\\b${ATTRS}${tail}`, flags);
 
 function decodeDiagramBody(body) {
   const text = body.trim();
@@ -27,13 +31,13 @@ function decodeDiagramBody(body) {
 
 function parseCells(model) {
   const cells = [];
-  const re = /<mxCell\b([^>]*?)(\/>|>([\s\S]*?)<\/mxCell>)/g;
+  const re = tagRe('mxCell', '(\\/>|>([\\s\\S]*?)<\\/mxCell>)', 'g');
   for (const m of model.matchAll(re)) {
     const a = attrs(m[1]);
     const inner = m[3] || '';
-    const g = inner.match(/<mxGeometry\b([^>]*)>/);
+    const g = inner.match(tagRe('mxGeometry', '>'));
     const geo = g ? attrs(g[1]) : {};
-    const points = [...inner.matchAll(/<mxPoint\b([^>]*)\/?>/g)]
+    const points = [...inner.matchAll(tagRe('mxPoint', '>', 'g'))]
       .map((p) => attrs(p[1]))
       .filter((p) => p.x !== undefined && p.y !== undefined && !p.as);
     cells.push({
@@ -48,7 +52,7 @@ function parseCells(model) {
 
 function checkPage(name, model, type, errors) {
   const err = (id, msg) => errors.push(`${name}: ${id}: ${msg}`);
-  const size = model.match(/<mxGraphModel\b([^>]*)>/);
+  const size = model.match(tagRe('mxGraphModel', '>'));
   const sa = size ? attrs(size[1]) : {};
   if (sa.pageWidth !== '850') err('page', `pageWidth is ${sa.pageWidth}, must be 850`);
   if (sa.pageHeight !== '1100') err('page', `pageHeight is ${sa.pageHeight}, must be 1100`);
@@ -86,8 +90,11 @@ function checkPage(name, model, type, errors) {
       }
     }
     if (c.edge) {
+      // bend points are relative to the edge's parent, like any child geometry
+      const parent = byId.get(c.parent);
+      const off = parent && parent.id !== '0' && parent.id !== '1' ? abs(parent) : { x: 0, y: 0 };
       for (const p of c.points) {
-        const x = Number(p.x), y = Number(p.y);
+        const x = Number(p.x) + off.x, y = Number(p.y) + off.y;
         if (x < AREA.x1 || x > AREA.x2 || y < AREA.y1 || y > AREA.y2) err(c.id, `bend point (${x}, ${y}) outside the drawing area`);
       }
       if (!c.source || !byId.has(c.source)) err(c.id, `edge has no valid source (${c.source ?? 'missing'})`);
@@ -102,7 +109,7 @@ export function checkDrawio(xml, type) {
   if (!TYPES.includes(type)) throw new Error(`type must be one of ${TYPES.join(', ')}`);
   const errors = [];
   let pages = 0;
-  for (const m of xml.matchAll(/<diagram\b([^>]*)>([\s\S]*?)<\/diagram>/g)) {
+  for (const m of xml.matchAll(tagRe('diagram', '>([\\s\\S]*?)<\\/diagram>', 'g'))) {
     pages++;
     const name = attrs(m[1]).name ?? `page ${pages}`;
     let model;

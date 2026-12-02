@@ -132,3 +132,23 @@ test('CLI exits 1 on problems and 0 when clean', () => {
   assert.equal(spawnSync('node', [script, bad, 'dfd']).status, 1);
   assert.equal(spawnSync('node', [script]).status, 2);
 });
+
+test('does not skip cells whose value contains a raw >', () => {
+  const cell = '<mxCell id="a" value="Stock > 0?" style="rounded=0;" vertex="1" parent="1"><mxGeometry x="10" y="130" width="130" height="90" as="geometry"/></mxCell>';
+  const r = checkDrawio(page(cell), 'dfd');
+  assert.ok(hasMsg(r, 'outside'), r.errors.join('\n'));
+});
+
+test('reads single-quoted attributes', () => {
+  const cell = "<mxCell id='a' value='x' style='rounded=0;' vertex='1' parent='1'><mxGeometry x='10' y='130' width='130' height='90' as='geometry'/></mxCell>";
+  const r = checkDrawio(page(cell), 'dfd');
+  assert.ok(hasMsg(r, 'outside'), r.errors.join('\n'));
+});
+
+test('converts bend points of an edge inside a container to page coordinates', () => {
+  const box = v('c', 'shape=cube;', 400, 130, 300, 300) + v('a', 'rounded=0;', 20, 20, 100, 60, 'x', 'c') + v('b', 'rounded=0;', 180, 20, 100, 60, 'x', 'c');
+  const edge = (px, py) =>
+    `<mxCell id="e1" style="endArrow=none;" edge="1" parent="c" source="a" target="b"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="${px}" y="${py}"/></Array></mxGeometry></mxCell>`;
+  assert.deepEqual(checkDrawio(page(box + edge(100, 20)), 'deployment').errors, []);      // page (500, 150): valid
+  assert.ok(hasMsg(checkDrawio(page(box + edge(450, 200)), 'deployment'), 'outside'));    // page (850, 330): outside
+});

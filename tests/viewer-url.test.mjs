@@ -40,3 +40,8 @@ test('selects a page by name and by index', () => {
   assert.ok(byIndex.stdout.startsWith('One\t'));
   assert.equal(spawnSync('node', [script, f, 'Nope']).status, 2);
 });
+
+test('splits pages whose name contains a raw >', () => {
+  const xml = `<mxfile><diagram name="Level 1 > Admin">${model(1)}</diagram></mxfile>`;
+  assert.deepEqual(splitPages(xml).map((p) => p.name), ['Level 1 > Admin']);
+});

@@ -27,3 +27,10 @@ for the diagram skills; it is not meant to be run.
 | OR | Orders | Admin, Staff |
 | PR | Products | Admin |
 | US | Users | Admin |
+
+## Diagrams
+
+`docs/system-model.md` is what the `system-analysis` skill writes for this app.
+`docs/diagrams/flowchart-excerpt.drawio` is an excerpt of what `flowchart-drawio` draws for it:
+sheet 1 (System Flow) and the complete Users module (sheets 4, 4.1 and 4.2). The Orders and
+Products sheets are left out, so the OR and PR connectors on sheet 1 lead nowhere in this excerpt.

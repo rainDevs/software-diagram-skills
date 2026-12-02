@@ -1,0 +1,10 @@
+{
+  "name": "software-diagram-skills",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "test": "node --test tests/",
+    "sync": "node tools/sync-shared.mjs"
+  }
+}

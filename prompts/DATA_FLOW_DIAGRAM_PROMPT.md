@@ -81,7 +81,7 @@ Page header: every page shows its page name, exactly as its tab name ("Level 0 -
   "Level 1 - Admin (2 of 3)"), in a text cell 750 x 26 at x 50, y 50, style
   `text;html=1;align=center;verticalAlign=middle;fontStyle=1;fontSize=14;fillColor=none;
   strokeColor=none;fontColor=#000000;`. Nothing but the header is above y 90, and the first
-  entity or process starts at y 140 (so labels growing upward from its flows stay below y 90).
+  entity or process starts at y 130 or below (so labels growing upward from its flows stay below y 90).
 
 Readability (all mandatory):
 - Grid: every shape's x, y, width and height is a multiple of 10.

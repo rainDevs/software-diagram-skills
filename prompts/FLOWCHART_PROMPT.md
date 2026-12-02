@@ -54,7 +54,7 @@ Use only these shapes, white fill (#ffffff), black lines and text (#000000), no 
 | On-page connector (loop back on the same sheet) | small circle with a capital letter (A, B, C) | `ellipse;fontStyle=1;` | 30 x 30 |
 | Off-page connector (go to another sheet)  | pentagon pointing down, with a code | `shape=offPageConnector;rounded=0;size=0.3;fontStyle=1;` | 40 x 40 |
 | Legend / key                              | plain rectangle, left-aligned text | `rounded=0;align=left;verticalAlign=top;spacingLeft=6;spacingTop=4;` | 750 wide |
-| Arrow label (Yes, No, branch name)        | text with white background | `text;html=1;align=center;verticalAlign=middle;fillColor=#ffffff;strokeColor=none;fontSize=9;` | 30 x 14 (Yes/No) |
+| Arrow label (Yes, No, branch name)        | text with white background | `text;html=1;align=center;verticalAlign=middle;fillColor=#ffffff;strokeColor=none;fontSize=9;` | 24 x 14 (Yes/No) |
 
 Every shape style also includes: `whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=10;`
 Use the sizes in the table for every shape of that kind, so the sheet looks even. A shape gets
@@ -151,9 +151,9 @@ Layout grid (place every shape by its CENTRE on this grid):
 - On-page circle connectors sit 20 units from the shape they serve (directly below an error output,
   or directly right of the step returned to). Off-page "M" connectors sit in the cell below or to the
   right of the last step.
-- Arrow labels: "Yes"/"No" sit 6 units from the diamond point the arrow leaves (below-right of the
-  bottom point for Yes, above the line just right of the side point for No); fan-out labels sit just
-  above the branch they lead to. Labels never cover a line or a shape.
+- Arrow labels: "Yes"/"No" sit beside the diamond point the arrow leaves, as the "Yes"/"No" rule
+  below places them; fan-out labels sit just above the branch they lead to. Labels never cover a
+  line or a shape.
 - The legend on sheet 1 goes at the bottom, 750 wide, starting 30 units below the lowest shape, at
   most 140 tall.
 - Shape connection points (explicit exitX/exitY, entryX/entryY, exitPerimeter=0): top (0.5, 0),

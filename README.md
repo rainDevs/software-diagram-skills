@@ -1,5 +1,8 @@
 # rainDevs - Software Diagram Skills
 
+Developers often build a system first and prepare the documentation afterward. These open-source
+Agent Skills help close that gap, and are especially useful for Thesis and Capstone Projects.
+
 Agent Skills that read a software project and draw its diagrams as print-ready
 [draw.io](https://www.drawio.com/) files: a system flowchart, a data flow diagram and a UML
 deployment diagram. They follow the open `SKILL.md` format, so they work in Claude Code, Codex,

@@ -50,7 +50,7 @@ test('skills only link inside their own folder', () => {
 
 test('no personal data in the repo', () => {
   const files = spawnSync('git', ['ls-files'], { encoding: 'utf8' }).stdout.split('\n').filter(Boolean);
-  const skip = (f) => f === 'tests/repo.test.mjs' || f.startsWith('docs/superpowers/') || /\.(png|jpg|jpeg)$/i.test(f);
+  const skip = (f) => f === 'tests/repo.test.mjs' || /\.(png|jpg|jpeg)$/i.test(f);
   const home = /[A-Z]:\\Users\\|\/Users\/[a-z]|\/home\/[a-z]/i;
   const email = /[\w.+-]+@(?!example\.com)[\w-]+\.[\w.-]+/;
   for (const f of files) {
